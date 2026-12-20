@@ -28,7 +28,8 @@ class Program
 
     static async Task<int> RollDiceAsync()
     {
+        Random random = new Random(1);
         await Task.Delay(1000);
-        return Random.Shared.Next(1, 7);
+        return random.Next(7);
     }
 }
