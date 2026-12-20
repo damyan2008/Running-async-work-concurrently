@@ -1,0 +1,23 @@
+﻿using System.Diagnostics;
+
+namespace Ex3;
+
+class Program
+{
+    static async Task Main()
+    {
+        Stopwatch stopwatch = Stopwatch.StartNew();
+        Task first = UploadAsync("photo.jpg", 1500);
+        Task second = UploadAsync("video.mp4", 2000);
+        Task.WaitAll(first, second);
+        stopwatch.Stop();
+        Console.WriteLine($"Uploaded in {stopwatch.Elapsed.TotalSeconds:F1} seconds");
+    }
+
+    static async Task UploadAsync(string file, int ms)
+    {
+        await Task.Delay(ms);
+        Console.WriteLine($"{file} uploaded");
+    }
+
+}
